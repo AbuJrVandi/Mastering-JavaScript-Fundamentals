@@ -1,87 +1,104 @@
-/* Basic Reset */
+/* General Reset and Typography */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Body Styling */
 body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
-  background-color: #f9f9f9;
-  color: #333;
-  padding: 20px;
-  max-width: 900px;
-  margin: auto;
 }
 
-/* Header */
 header {
-  background-color: #004080;
+  background: #333;
   color: #fff;
-  padding: 20px;
-  border-radius: 6px;
-  margin-bottom: 30px;
+  padding: 1rem;
+  text-align: center;
 }
 
-header h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
+/* Flexbox Nav */
+nav {
+  background: #444;
 }
 
-/* Navigation */
-nav ul {
-  list-style: none;
+.nav-links {
   display: flex;
-  gap: 15px;
+  justify-content: center;
+  list-style: none;
+  padding: 0.5rem;
 }
 
-nav a {
-  color: #b3d4fc;
-  text-decoration: none;
-  font-weight: bold;
+.nav-links li {
+  margin: 0 1rem;
 }
 
-nav a:hover,
-nav a:focus {
+.nav-links a {
   color: #fff;
-  text-decoration: underline;
-  outline: none;
+  text-decoration: none;
 }
 
-/* Main Content */
-main section {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 6px;
-  margin-bottom: 25px;
-  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+/* Grid Layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
 }
 
-h2 {
-  margin-bottom: 15px;
-  color: #004080;
+.content {
+  background: #f4f4f4;
+  padding: 1rem;
 }
 
-h3 {
-  margin-top: 15px;
-  margin-bottom: 10px;
-  color: #0066cc;
+.sidebar {
+  background: #e2e2e2;
+  padding: 1rem;
 }
 
-/* Address */
-address {
-  font-style: normal;
-  line-height: 1.5;
+/* Flexbox Cards */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 200px;
+  background: #ddd;
+  padding: 1rem;
+  text-align: center;
 }
 
 /* Footer */
 footer {
+  background: #333;
+  color: #fff;
   text-align: center;
-  font-size: 0.9rem;
-  color: #666;
-  padding: 15px 0;
-  border-top: 1px solid #ddd;
-  margin-top: 40px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    flex: 1 1 100%;
+  }
+
+  body {
+    font-size: 0.9rem;
+  }
 }
